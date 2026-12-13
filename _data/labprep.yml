@@ -1,0 +1,49 @@
+# Lab preparation steps, shown on /lab-preparation/ and /lab-start/ (Lab Start tab 5 links to /lab-start/).
+- title: Register with Skillable using your **Training Key**
+  detail: Your Training Key is in your joining email.
+  links:
+    - label: Skillable registration
+      url: https://arrowecs-com.learnondemand.net
+- title: Write down your Skillable **username and password**
+  detail: You will need them during the course and for the 180 days of lab access afterwards.
+- title: Launch the lab
+  links:
+    - label: Open Skillable
+      url: https://arrowecs-com.learnondemand.net
+    - label: Finding your way around the Skillable lab (PDF)
+      url: /common/navigation.pdf
+- title: Log in to **A-GUI** and give the lab about **5 minutes** to start
+  detail: |
+    A-GUI is the Windows VM in view when the lab launches. Its username and password are shown under it in the **Resources** tab.
+
+    The other VMs keep starting after A-GUI is ready, and A-GUI can't reach the internet until they have. Wait until the VMs in the Resources list show a picture of their screen.
+- title: Open **PowerShell** on A-GUI
+  detail: Click **Start**, type `PowerShell` and press **Enter**. A normal window is fine; it does not need to be run as administrator.
+- title: Start **Lab Start** with this command
+  detail: |
+    ```
+    irm caminoltd.github.io/start.txt | iex
+    ```
+    Copy the command on your own computer, then in the lab window use Skillable's **Type Clipboard Text** to type it into PowerShell, and press **Enter**. You can also type it by hand.
+
+    Lab Start opens in its own window and puts a **Lab Start** shortcut on the desktop, so you can open it again at any time. If the command can't find the site, the lab is still starting: wait a minute and try again.
+  links:
+    - label: Lab Companion (Lab Start) guide (PDF)
+      url: /common/lab-companion.pdf
+- title: Read **Where to work - A-GUI or RDP-HOST** and click **I understand**
+  detail: |
+    This note pops up the first time Lab Start opens. In short: on **A-GUI** every key works (Ctrl+C included) but there is no shared clipboard. **RDP-HOST** (the last VM in the Resources list) gives a full-size screen and copy and paste with your own computer, but some keys such as Ctrl+C, Ctrl+V and Ctrl+L don't work when you connect from it to A-GUI.
+
+    Tab 5 (Lab notes) has a button to show the note again.
+- title: Choose **your course** at the top right of Lab Start
+  detail: Lab Start then shows the logins, documents and notes for your course.
+- title: In tab 1, click **Optimise**, then set your **keyboard and time zone** with **Localise**
+  detail: |
+    **Optimise** makes A-GUI quicker by switching off updaters and background tasks. It doesn't restart anything.
+
+    Then choose your country and keyboard and click **Apply**. Lab Start sets every lab VM, Windows and Gaia, from A-GUI. Nothing restarts. Wait until the tab says **Done** (usually a few minutes). If a VM is listed as switched off, run Localise again later.
+- title: Note the **logins and IP addresses** in tab 3
+  detail: Double-click any value to copy it. They are also on the 3rd page of every lab in your lab guide.
+- title: Read the **lab notes** in tab 5
+  detail: Corrections and tips, including lab steps to skip (for example the Hyper-V Manager steps). Your course page has the lab notes and topology as PDFs too.
+- title: Start **Lab 1A**

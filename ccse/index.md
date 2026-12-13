@@ -6,11 +6,11 @@ sections:
   - title: Lab Preparation (keyboard and localisation settings)
     links:
       - label: Lab Companion (Lab Start) guide
-        url: /ccse/Skillable-Labs-Lab-Companion.pdf
+        url: /common/lab-companion.pdf
   - title: Lab Navigation
     links:
       - label: Finding your way around the Skillable lab
-        url: /ccse/Skillable-Labs-Navigation.pdf
+        url: /common/navigation.pdf
   - title: Lab Notes
     links:
       - label: CCSE R82 lab notes and corrections
@@ -20,4 +20,10 @@ sections:
     links:
       - label: CCSE R82 lab topology
         url: /ccse/CCSE-R82-Lab-Topology.pdf
+  - title: Other Resources
+    links:
+      - label: CCSE R82 lab command list (text)
+        url: /ccse/DOC-Lab-Command-List-CCSE-R82-V1.0-NEW.txt
+      - label: CCSE R82 URL list
+        url: /ccse/DOC-URL-List-CCSE-R82-V1.0.pdf
 ---

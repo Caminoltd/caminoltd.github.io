@@ -1,0 +1,178 @@
+Check Point Security Administrator (CCSA) R82-V1.0 Lab Command List
+
+-----------------------------------------------------------------------
+Lab 1A: Explore Gaia
+-----------------------------------------------------------------------
+Task 1A-1: Explore Gaia on the Security Management Server
+
+api status
+cplic print -x
+fw ver
+fwm ver
+show version all 
+show backup last-successful
+show snapshots 
+show snapshot <snapshot name> all 
+exit
+-----------------------------------------------------------------------
+Task 1A-2: Explore Gaia on the Dedicated Log Server
+
+api status
+cplic print -x 
+fw ver
+fwm ver
+exit
+-----------------------------------------------------------------------
+Task 1A-3: Explore Gaia on the Security Gateway Cluster Members
+
+api status
+cplic print -x
+fw ver
+fwm ver
+show version all
+show cluster state
+cplic print -x
+fw ver
+fw stat
+show version all
+show backup last-successful
+exit
+show cluster state
+cplic print -x
+fw ver
+fw stat
+show version all
+show backup last-successful
+exit
+-----------------------------------------------------------------------
+>>>END OF Lab
+
+
+-----------------------------------------------------------------------
+Lab 1B: Connect to and Navigate SmartConsole
+-----------------------------------------------------------------------
+Task 1B-1: Connect to SmartConsole
+
+cpconfig
+exit
+-----------------------------------------------------------------------
+Task 1B-2: Navigate GATEWAYS & SERVERS Views
+Task 1B-3: Navigate SECURITY POLICY Views
+Task 1B-4: Navigate LOGS & EVENTS Views
+Task 1B-5: Navigate MANAGE & SETTINGS Views
+
+No commands
+-----------------------------------------------------------------------
+>>>END OF Lab
+
+
+-----------------------------------------------------------------------
+Lab 2A: Manage Administrator Access No commands
+-----------------------------------------------------------------------
+>>>END OF Lab
+
+
+-----------------------------------------------------------------------
+Lab 3A: View and Modify Objects No commands
+-----------------------------------------------------------------------
+
+>>>END OF Lab
+
+
+-----------------------------------------------------------------------
+Lab 4A: Manage the Security Policies No commands
+-----------------------------------------------------------------------
+
+>>>END OF Lab
+
+
+-----------------------------------------------------------------------
+Lab 5A: Configure Order Layers No commands
+-----------------------------------------------------------------------
+Lab 5B: Configure Inline Layers No commands
+-----------------------------------------------------------------------
+>>>END OF Lab
+
+
+-----------------------------------------------------------------------
+Lab 6A: Elevate Traffic View No commands
+-----------------------------------------------------------------------
+Lab 6B: Monitor System States No commands
+-----------------------------------------------------------------------
+>>>END OF Lab
+
+
+-----------------------------------------------------------------------
+Lab 7A: Deploy Identity Awareness
+-----------------------------------------------------------------------
+
+Task 7A-1: Adjust the Security Policy for Identity Awareness
+Task 7A-2: Configure the Identity Collector
+Task 7A-3: Define the User Access Role
+
+No Commands
+-----------------------------------------------------------------------
+
+Task 7A-4: Test Identity Awareness
+
+show cluster state
+cpstat identityServer
+expert
+pdp monitor ip 192.168.11.201
+pep show user query role "Marketing Department"
+exit
+-----------------------------------------------------------------------
+>>>END OF Lab
+
+
+-----------------------------------------------------------------------
+Lab 8A: Elevate Security with HTTPS Inspection
+-----------------------------------------------------------------------
+Task 8A-1: Enable HTTPS Inspection
+Task 8A-2: Adjust Access Control Rules
+
+No Commands
+-----------------------------------------------------------------------
+Task 8A-3: Deploy the Security Gateway Certificate
+
+gpupdate /force
+certmgr.msc /expand
+gpupdate /force
+certmgr.msc, expand
+-----------------------------------------------------------------------
+
+Task 8A-4: Test and Analyze Policy with HTTPS Inspection
+
+No Commands
+-----------------------------------------------------------------------
+>>>END OF Lab
+
+
+-----------------------------------------------------------------------
+Lab 9A: Integrate Security with a Unified Policy No Commands
+-----------------------------------------------------------------------
+
+>>>END OF Lab
+
+
+-----------------------------------------------------------------------
+Lab 10A: Elevate Security with Autonomous Threat Prevention
+-----------------------------------------------------------------------
+Task 10A-1: Enable Autonomous Threat Prevention
+
+No Commands
+-----------------------------------------------------------------------
+
+Task 10A-2: Test Autonomous Threat Prevention
+
+nslookup statsrvv.com
+
+nslookup ruspyc.top
+
+-----------------------------------------------------------------------
+>>>END OF Lab
+
+
+-----------------------------------------------------------------------
+
+

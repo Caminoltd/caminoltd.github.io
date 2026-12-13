@@ -1,0 +1,172 @@
+Check Point Security Expert(CCSE) R82-V1.0 Lab Command List
+
+START OF LAB-----------------------------------------------------------
+
+Task 1A-1: Prepare for Management HA Deployment
+watch -d -n 1 "api status"
+show clock
+show timezone
+show ntp servers
+
+Task 1A-2: Install the Secondary Security Management Server
+cpinfo -y all
+show clock
+
+Task 1A-3: Configure and Verify Management High Availability
+No commands
+
+Task 1A-4: Reconfigure the Security Gateways
+show cluster state
+cpstop
+cpstart
+show cluster state
+
+Task 1A-5: Test the Failover Process
+cpstart
+api status
+
+-------------------------------------------------------------END OF LAB
+
+START OF LAB-----------------------------------------------------------
+
+Task 2A-1: Use Updatable Objects
+Task 2B-5: Test the NAT Configuration
+No commands
+
+Task 2B-4: Connect the Branch Office
+cpconfig
+show management interface
+set management interface eth1
+save config
+show domainname
+
+-------------------------------------------------------------END OF LAB
+
+START OF LAB-----------------------------------------------------------
+
+Task 3A-1: Enable the IPSec VPN Feature and Configure the Security Gateways
+Task 3A-2: Configure the Mesh VPN Community
+Task 3A-3: Configure the VPN Access Control Rule
+No commands
+
+Task 3A-4: Test the VPN Connection
+ping 192.168.21.201
+vpn tu
+ping 192.168.12.101
+
+-------------------------------------------------------------END OF LAB
+
+START OF LAB-----------------------------------------------------------
+
+Lab 4A: Deploy and Configure SmartEvent
+Lab 4B: Deploy and Test Compliance
+No commands
+
+-------------------------------------------------------------END OF LAB
+
+START OF LAB-----------------------------------------------------------
+
+Task 5A-1: Upgrade B-GW with Central Deployment
+add snapshot-onetime name B_GW_Upgrade description "Snapshot for the B_GW Upgrade" target ftp ip 203.0.113.131 path /Snapshots/ username Administrator password "Chkp!234"
+watch -d -n 1 'clish -c "show snapshots"'
+
+Task 5A-2: Install Jumbo Hotfixes with Central Deployment
+No commands
+
+-------------------------------------------------------------END OF LAB
+
+START OF LAB-----------------------------------------------------------
+
+Task 6A-1: Prepare the Server for an Advanced Upgrade
+
+add backup ftp ip 192.168.11.101 path /System_Backups/ username Administrator password "Chkp!234"
+watch -d -n 1 'clish -c "show backup status"'
+installer agent update
+show installer status
+$FWDIR/scripts/migrate_server print_installed_tools -v R82
+$FWDIR/scripts/migrate_server verify -v R82
+
+Task 6A-2: Export the Primary Security Management Server Database
+fw logswitch
+$RTDIR/scripts/stopSolr.sh
+$FWDIR/scripts/migrate_server export -v R82 -x /var/log/A_SMS_Export
+exit
+set user admin shell /bin/bash
+
+Task 6B-1: Prepare the Security Management Server for Import
+show hostname
+show domainname
+show interface eth0
+show route static
+cp_conf admin get
+cp_conf admin add cpadmin Chkp!234 a
+cp_conf auto get all
+cp_conf client get
+cp_conf finger
+cpca_client get_crldp
+api status
+cpinfo -y all
+show clock
+exit
+
+Task 6B-2: Import the Primary Security Management Server Database
+set user admin shell /bin/bash
+exit
+$FWDIR/scripts/migrate_server print_installed_tools -v R82
+$FWDIR/scripts/migrate_server import -v R82 -x /var/log/A_SMS_Export.txz
+
+Task 6B-3: Test the Imported Primary Security Management Server
+No commands
+-------------------------------------------------------------END OF LAB
+
+START OF LAB-----------------------------------------------------------
+
+Task 7A-1: Document the Policy Configuration
+Task 7A-2: Reconfigure the Security Environment
+No Commands
+
+Task 7A-3: Deploy the First ElasticXL Gateway
+tail /var/log/exl_detection.log
+ifconfig eth1
+grep -i "after ftw" /var/log/exl_detection.log -A2 -B1
+ping 8.8.8.8
+
+Task 7A-4: Deploy the Second ElasticXL Gateway
+expert
+tail /var/log/exl_detection.log 
+ifconfig eth1
+asg monitor
+member 2
+ping 8.8.8.8
+show interface eth2
+show interface eth3
+show interface eth4
+cplic print
+
+Task 7A-5: Update and Test the ElasticXL Cluster
+show cluster configuration image auto-clone state
+set cluster configuration image auto-clone state off
+show cluster configuration image auto-clone state
+set cluster members-admin-state ids 1_2 down
+member 1_2
+installer download
+member_ids 1_2
+installer install 1 member_ids 1_2
+Hotfix Install
+show cluster configuration image auto-clone state
+set cluster members-admin-state ids 1_1 down
+member 1_1
+installer download
+member_ids 1_1
+installer install 1 member_ids 1_1
+Hotfix Install
+show cluster configuration image auto-clone state
+set cluster configuration image auto-clone state on
+show cluster configuration image auto-clone state
+asg monitor
+
+-------------------------------------------------------------END OF LAB
+
+
+
+
