@@ -1,0 +1,32 @@
+---
+layout: default
+---
+
+<h1>Check Point Training Labs</h1>
+
+<a class="cta" href="lab-preparation/">
+  <strong>Lab preparation checklist</strong>
+  <span>Start here: work through this before the first lab, whatever your course.</span>
+</a>
+
+<div class="box">
+<p><strong>Start Lab Start on A-GUI.</strong> In PowerShell on A-GUI, run:</p>
+<pre class="cmd"><code>irm caminoltd.github.io/start.txt | iex</code></pre>
+<p class="muted small">Copy it here, then use Skillable's <strong>Type Clipboard Text</strong> in the lab window. Give a new lab about 5 minutes to start first.</p>
+</div>
+
+<h2 id="courses">Courses</h2>
+
+<p class="lead">Lab notes, topologies and command lists for each course.</p>
+
+<div class="course-grid">
+{% for c in site.data.courses %}{% assign cp = site.pages | where: "course", c.slug | first %}{% assign own = "" %}{% assign prefix = "/" | append: c.slug | append: "/" %}{% for sec in cp.sections %}{% for l in sec.links %}{% if l.url contains prefix %}{% unless own contains sec.title %}{% assign own = own | append: sec.title | append: "|" %}{% endunless %}{% endif %}{% endfor %}{% endfor %}{% assign tags = own | split: "|" %}
+  <a class="course-card{% if tags.size == 0 %} is-empty{% endif %}" href="{{ c.slug }}/">
+    {% if c.version %}<em>{{ c.version }}</em>{% endif %}<strong>{{ c.code }}</strong>
+    {% if c.name != "" %}<span>{{ c.name }}</span>{% endif %}
+    <small>{% if tags.size > 0 %}{{ tags | join: " · " }}{% else %}Course material coming soon{% endif %}</small>
+  </a>
+{% endfor %}
+</div>
+
+<p class="muted">General help: <a href="common/">registering with Skillable, getting around the lab, and after the course</a>.</p>

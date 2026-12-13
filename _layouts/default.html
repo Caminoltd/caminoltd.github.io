@@ -10,13 +10,30 @@
 <body>
   <header>
     <a class="brand" href="{{ '/' | relative_url }}">Camino Ltd · Check Point Training Labs</a>
+    <nav>
+      <a href="{{ '/lab-preparation/' | relative_url }}">Lab preparation</a>
+      <a href="{{ '/' | relative_url }}#courses">Courses</a>
+      <a href="{{ '/common/' | relative_url }}">Help</a>
+    </nav>
   </header>
   <main>
     {{ content }}
   </main>
   <footer>
-    Page updated {{ site.time | date: "%-d %B %Y" }} ·
-    <a href="{{ '/common/' | relative_url }}">Skillable lab help</a>
+    {% if page.updated %}Updated {{ page.updated | date: "%-d %B %Y" }} · {% endif %}<a href="{{ '/common/' | relative_url }}">Skillable lab help</a>
   </footer>
+  <script>
+  // A Copy button on every command box
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy';
+    b.addEventListener('click', function () {
+      var t = (pre.querySelector('code') || pre).innerText.trim();
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+      if (navigator.clipboard) { navigator.clipboard.writeText(t).then(done, function () {}); }
+    });
+    pre.appendChild(b);
+  });
+  </script>
 </body>
 </html>

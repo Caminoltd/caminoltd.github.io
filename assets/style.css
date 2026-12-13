@@ -70,3 +70,20 @@ footer { border-top: 1px solid var(--line); padding-top: 14px; padding-bottom: 3
 .course-card span { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); margin-top: 3px; }
 .resources li { margin: 6px 0; }
 .resources .note { color: var(--muted); }
+
+/* ---------- nav, copy, cards (Dec 2026) ---------- */
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 18px; }
+header nav { display: flex; gap: 16px; font-size: 14px; }
+header nav a { text-decoration: none; font-weight: 600; }
+header nav a:hover { text-decoration: underline; }
+pre { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 76px 10px 12px; overflow-x: auto; }
+pre code { background: none; border: 0; padding: 0; }
+.copy { position: absolute; top: 7px; right: 8px; background: var(--bg); color: var(--accent); border: 1px solid var(--accent); border-radius: 99px; padding: 2px 12px; font: 600 13px system-ui, sans-serif; cursor: pointer; }
+.small { font-size: 14px; }
+.box pre { margin: 8px 0; }
+.course-card em { float: right; font-style: normal; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0 7px; }
+.course-card small { display: block; font-size: 12px; color: var(--accent); margin-top: 6px; }
+.course-card.is-empty { opacity: .65; }
+.course-card.is-empty small { color: var(--muted); }
+.labline { color: var(--muted); margin: 4px 0 0; font-size: 15px; }
+@media print { .copy, header nav { display: none; } }

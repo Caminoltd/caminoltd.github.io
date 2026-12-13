@@ -4,6 +4,7 @@ layout: default
 {% assign c = site.data.courses | where: "slug", page.course | first %}
 <p class="eyebrow">{{ c.code }}</p>
 <h1>{{ c.name | default: c.code }}</h1>
+{% if c.lab %}<p class="labline">Skillable lab: <code>{{ c.lab }}</code>{% if c.version %} · Check Point {{ c.version }}{% endif %}</p>{% endif %}
 {% if page.sections and page.sections.size > 0 %}
 {% for sec in page.sections %}
 <h2>{{ sec.title }}</h2>

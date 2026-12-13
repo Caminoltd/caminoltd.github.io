@@ -1,28 +1,47 @@
 # Order here = order on the home page. Add a course: add an entry here and a folder <slug>/index.md
+# lab: the Skillable lab name, version: the Check Point version. Values marked "assumed" are guesses to check.
 - slug: cpda
   code: CPDA
   name: Check Point Deployment Administrator
+  lab: CPR82_CPDA        # assumed
+  version: R82           # assumed
 - slug: ccsa
   code: CCSA
   name: Check Point Certified Security Administrator
+  lab: CPR82_CCSA        # assumed
+  version: R82
 - slug: ccse
   code: CCSE
   name: Check Point Certified Security Expert
+  lab: CPR82_CCSE
+  version: R82
 - slug: ccta
   code: CCTA
   name: Check Point Certified Troubleshooting Administrator
+  lab: CPR82_CCTA        # assumed
+  version: R82
 - slug: ccte
   code: CCTE
   name: Check Point Certified Troubleshooting Expert
+  lab: CPR82_CCTE
+  version: R82
 - slug: ctps
   code: CTPS
   name: Check Point Certified Threat Prevention Specialist
+  lab: CPR8120_CTPS
+  version: R81.20
 - slug: cces
   code: CCES
   name: Check Point Certified Endpoint Specialist
+  lab: CPR8120_CCES      # assumed
+  version: R81.20
 - slug: cpvs
   code: CPVS
   name: Check Point Certified VPN Specialist
+  lab: CPR8210_CPVS      # assumed
+  version: R82.10
 - slug: ccma
   code: CCMA
   name: Check Point Certified Maestro Administrator
+  lab: CPR82_CCMA        # assumed
+  version: R82           # assumed
