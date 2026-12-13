@@ -4,6 +4,16 @@ layout: default
 {% assign c = site.data.courses | where: "slug", page.course | first %}
 <p class="eyebrow">{{ c.code }}</p>
 <h1>{{ c.name | default: c.code }}</h1>
+{% if page.sections and page.sections.size > 0 %}
+{% for sec in page.sections %}
+<h2>{{ sec.title }}</h2>
+<ul class="resources">
+{% for r in sec.links %}
+  <li><a href="{{ r.url | relative_url }}" target="_blank" rel="noopener">{{ r.label }}</a>{% if r.note %}<span class="note"> – {{ r.note }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endfor %}
+{% else %}
 {% if page.prep and page.prep.size > 0 %}
 <h2>{{ page.prep_title | default: 'Lab Preparation' }}</h2>
 <ul class="resources">
@@ -24,6 +34,7 @@ layout: default
 </ul>
 {% else %}
 <p class="muted">No course-specific resources yet.</p>
+{% endif %}
 {% endif %}
 
 {{ content }}
