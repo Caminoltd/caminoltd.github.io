@@ -15,10 +15,9 @@ title: Skillable lab help
 
 ## Keyboard and timezone
 
-The lab machines need to match your keyboard and timezone.
-The [lab preparation checklist](../lab-preparation/) explains the quick way to change them. The full illustrated guide is here:
+The lab machines need to match your keyboard and timezone. You set them from A-GUI with Camino Lab Start: the [lab preparation checklist](../lab-preparation/) takes you through it step by step.
 
-- [Keyboard and timezone change (PDF)](keyboard-timezone.pdf)
+- [Lab Companion (Lab Start) guide (PDF)](lab-companion.pdf)
 
 ## Getting around the lab
 

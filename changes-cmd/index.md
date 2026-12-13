@@ -52,4 +52,3 @@ steps:
 
 - [Current lab preparation checklist (Lab Start)](../lab-preparation/)
 - [Lab keyboard and timezone guide (PDF)](../common/changes.pdf)
-- [Keyboard and timezone change, full guide (PDF)](../common/keyboard-timezone.pdf)

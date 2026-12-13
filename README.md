@@ -11,7 +11,6 @@ Student lab preparation pages, served at https://caminoltd.github.io
 | `/common/` | Shared Skillable help + PDFs (lab-companion.pdf, navigation.pdf for every course page) |
 
 ## Files to add
-- `common/keyboard-timezone.pdf` (was Skillable-Labs-Keyboard-Timezone-Change.pdf)
 - `common/navigation.pdf` (was Skillable-Labs-Navigation.pdf)
 - `ccse/topology.png` (only if publishing is cleared; then uncomment the section in `ccse/index.md`)
 
